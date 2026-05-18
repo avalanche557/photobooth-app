@@ -1,73 +1,145 @@
-# React + TypeScript + Vite
+# 📸 Photo Booth App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript photobooth web application where users can:
 
-Currently, two official plugins are available:
+* Capture 4 photos automatically
+* Use a countdown timer between shots
+* Generate a classic photobooth-style photo strip
+* Download the final image
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+# 🚀 Live Demo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🔗 [https://photobooth-app-vert.vercel.app/](https://photobooth-app-vert.vercel.app/)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# 🛠️ Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* React
+* TypeScript
+* Vite
+* Styled Components
+* HTML Canvas API
+* Browser Camera API (`getUserMedia`)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# ✨ Features
+
+* Webcam preview
+* Automatic 4-photo capture flow
+* Countdown before each capture
+* Photo strip generation
+* Download final strip as PNG
+* Mobile-friendly camera support
+* HTTPS deployment for camera permissions
+
+---
+
+# 📂 Project Structure
+
+```txt
+src/
+├── components/
+│   ├── Camera/
+│   ├── Countdown/
+│   ├── PhotoStrip/
+│   ├── Controls/
+│
+├── hooks/
+│   ├── useCamera.ts
+│   ├── useCountdown.ts
+│
+├── utils/
+│   ├── capturePhoto.ts
+│   ├── createPhotoStrip.ts
+│   ├── downloadImage.ts
+│   ├── delay.ts
+│
+├── constants/
+│   ├── photobooth.ts
+│
+├── types/
+│   ├── photo.ts
+│
+├── styles/
+│   ├── GlobalStyles.ts
+│   ├── theme.ts
+│
+├── App.tsx
+├── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# ⚙️ Installation
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Clone the repository:
+
+```bash
+git clone <your-repo-url>
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run locally:
+
+```bash
+npm run dev
+```
+
+---
+
+# 📦 Build
+
+```bash
+npm run build
+```
+
+---
+
+# 🌐 Deployment
+
+This app is deployed on Vercel.
+
+Live URL:
+
+[https://photobooth-app-vert.vercel.app/](https://photobooth-app-vert.vercel.app/)
+
+---
+
+# 📸 How It Works
+
+1. User opens the app
+2. Camera permission is requested
+3. User starts the photo session
+4. Countdown begins before each capture
+5. 4 photos are captured automatically
+6. Photos are combined into a photobooth strip
+7. User downloads the final image
+
+---
+
+# 🔮 Future Improvements
+
+* Multiple strip templates
+* Filters and effects
+* GIF generation
+* QR code downloads
+* Social sharing
+* Print-ready layouts
+* Camera flash animation
+* Shutter sound effects
+* Dark/light themes
+
+---
+
+# 📄 License
+
+MIT License
